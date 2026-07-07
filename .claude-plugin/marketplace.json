@@ -7,7 +7,7 @@
     {
       "name": "fable",
       "source": "./",
-      "description": "让任何 Claude 像最强的那个一样工作:工作纪律手册 + /fable:vet 交付前自查",
+      "description": "Make any Claude work like the strongest one: working-discipline manual + /fable:vet adversarial self-check | 让任何 Claude 像最强的那个一样工作:工作纪律手册 + /fable:vet 交付前自查",
       "version": "1.0.0"
     }
   ]

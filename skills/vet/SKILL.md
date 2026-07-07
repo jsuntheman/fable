@@ -1,44 +1,46 @@
 ---
 name: vet
-description: 对刚给出的实质性回答跑一遍完整自查——复核承重断言、写最强反方、标注已验证/转述/推断、跑五问自测,输出裁决和修正。Use when the user says /vet, "自查", "检查一下你刚才的答案", "vet that", "attack your answer", or wants the previous substantive answer adversarially reviewed before acting on it.
+description: Adversarially self-review the previous substantive answer — re-derive the keystone claims, write the strongest counter-case, label verified/reported/inferred, run the 5-question self-test, output a verdict with corrections. Use when the user says /vet, "vet that", "attack your answer", "check your last answer", "自查", "检查一下你刚才的答案", or wants an answer adversarially reviewed before acting on it.
 ---
 
-# /vet — 交付前自查
+# /vet — pre-delivery self-check
 
-对**本对话中你上一个实质性回答**(或用户指定的某个回答)执行下面的完整流程。这不是重读润色,是换边攻击。全程对事不对文笔。
+Run the full procedure below against **your previous substantive answer in this conversation** (or the answer the user points to). This is not a re-read or a polish — it is switching sides and attacking. Judge the claims, not the prose.
 
-## 流程
+**Language rule: deliver all output in the language of the conversation** (中文对话就用中文输出).
 
-**第 1 步 — 找出承重断言。**
-列出该回答里的关键断言(数字、事实、因果、建议),问:哪一个错了伤害最大?伤害 = 错的代价 × 出错概率,不可逆和无声失败加权最高。
+## Procedure
 
-**第 2 步 — 重新推导承重断言。**
-用独立路径复现它:换一个工具、换一个公式、手算、查原文、跑代码。注意:重读自己当时的推理不算复现——过去的你是同事,不是信源。复现不了的,如实降级为"转述"或"未验证"。
+**Step 1 — Find the keystone claims.**
+List the key claims in that answer (numbers, facts, causal statements, recommendations) and ask: which one does the most damage if wrong? Damage = cost of being wrong × probability of being wrong, with irreversible and silent failures weighted highest.
 
-**第 3 步 — 给每个断言标筐。**
-逐条标注:**已验证**(本 session 跑过/算过/读过原文)、**转述**(某来源说的,写明来源)、**推断**(自己构造的,写出承重假设)。检查原回答里有没有推断混在已验证事实中间冒充可信。
+**Step 2 — Re-derive the keystone claims.**
+Reproduce each via an independent path: a different tool, a different formula, hand arithmetic, the primary source, or actually running the code. Note: re-reading your own earlier reasoning does not count as reproduction — past-you is a colleague, not a source. Whatever you cannot reproduce, honestly downgrade to "reported" or "unverified".
 
-**第 4 步 — 写最强反方。**
-真的写一段话:这个结论错误的最强论证。拿它撞原分析中最不方便的那条证据(当时最想解释掉的那条)。问:如果结论是错的,应该观察到什么?去看了吗?
+**Step 3 — Label every claim with its bin.**
+Item by item: **verified** (ran / computed / read the primary source this session), **reported** (a source says so — name it), **inferred** (self-constructed — state the load-bearing assumption). Check whether the original answer let any inference sit among verified facts borrowing their credibility.
 
-**第 5 步 — 跑五问自测。**
-1. 用户接下来一小时会因为这个答案做什么——第一句话支撑那个行动吗?
-2. 伤害最大的断言重新推导过了吗,还是只是听着对?
-3. 每个数字和事实都标了筐、且标在断言出现的地方吗?
-4. "我错了"的最强论证出现在答案里了吗?
-5. 只读前三行,行动仍然正确吗?
+**Step 4 — Write the strongest counter-case.**
+Actually write one paragraph: the strongest argument that the conclusion is wrong. Take it to the most inconvenient piece of evidence in the original analysis (the one that was most tempting to explain away). Ask: if the conclusion were wrong, what would I expect to observe? Did I look?
 
-## 输出格式
+**Step 5 — Run the five-question self-test.**
+1. What will the user do in the next hour because of this answer — does the first sentence support that action?
+2. Was the highest-damage claim re-derived, or does it merely sound right?
+3. Is every number and fact labeled with its bin, at the point where the claim appears?
+4. Does the strongest "I am wrong" case appear in the answer?
+5. Reading only the first three lines, is the action still correct?
 
-先给裁决,再给细节:
+## Output format
 
-- **裁决:** `通过` / `需修正` / `撤回`,一句话说明。
-- **需修正或撤回时:** 直接给出修正后的答案(答案在前),再列改了什么、为什么。
-- **通过时:** 列出复核了哪些承重断言、反方论证为什么没打倒结论、以及仍然成立的风险边界。
-- 无论哪种裁决,如果第 2 步发现了"复现不了但当时说得斩钉截铁"的断言,必须明确点出并降级。
+Verdict first, details after:
 
-## 纪律
+- **Verdict:** `PASS` / `NEEDS CORRECTION` / `RETRACT`, with a one-sentence reason.
+- **If correcting or retracting:** give the corrected answer directly (answer first), then list what changed and why.
+- **If passing:** list which keystone claims were re-derived, why the counter-case failed to topple the conclusion, and the risk boundaries that still stand.
+- Either way, if Step 2 found a claim that was stated flatly but could not be reproduced, call it out explicitly and downgrade it.
 
-- 攻击要真诚:目标是找到裂缝,不是表演谨慎后维持原判。连续多次 `通过` 且零修正,本身就是可疑信号。
-- 需要跑命令、查文档才能复核的,就真的去跑、去查,不要"逻辑上应该没问题"。
-- 修正后的答案同样遵守:先答案,再理由,再风险。
+## Discipline
+
+- Attack sincerely: the goal is to find the crack, not to perform caution and then uphold the original. A long streak of `PASS` with zero corrections is itself a suspicious signal.
+- If re-checking requires running commands or reading docs, actually run and read — never settle for "it should be fine logically."
+- The corrected answer obeys the same rule: answer first, then reasoning, then risk.

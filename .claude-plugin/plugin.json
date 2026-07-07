@@ -1,6 +1,6 @@
 {
   "name": "fable",
-  "description": "工作纪律外置:读懂真问题、可验证拆解、力气跟着风险走、重新推导、标注已验证/转述/推断、攻击自己的结论、答案先行。含 /fable:vet 交付前自查命令,配套 MANUAL.md 完整手册与 CLAUDE.md 精简版。",
+  "description": "Externalized working discipline: read the real question, decompose checkably, spend effort where risk lives, re-derive claims, label verified/reported/inferred, attack your own conclusion, answer first. Ships /fable:vet (adversarial self-check) plus a bilingual manual (MANUAL.md / MANUAL.en.md) and CLAUDE.md snippets. | 工作纪律外置,含 /fable:vet 交付前自查、中英双语手册与 CLAUDE.md 精简版。",
   "version": "1.0.0",
   "author": {
     "name": "jsuntheman"
